@@ -15,15 +15,14 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Manrope,system-ui,sans-serif}
-body{background:
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:
   radial-gradient(1200px 600px at 85% -10%, rgba(142,43,69,.22), transparent 60%),
-  radial-gradient(900px 500px at -10% 10%, rgba(227,181,91,.10), transparent 60%), var(--bg);
-  background-attachment:fixed}
+  radial-gradient(900px 500px at -10% 10%, rgba(227,181,91,.10), transparent 60%)}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer}
 
 /* ust bar */
-header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(12,10,15,.82);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:20;background:rgba(14,11,17,.97);border-bottom:1px solid var(--line)}
 .ust{display:flex;align-items:center;gap:18px;padding:14px 28px}
 .logo{display:flex;align-items:baseline;gap:12px;text-decoration:none}
 .logo b{font:700 26px Cinzel,serif;letter-spacing:.14em;background:linear-gradient(90deg,var(--gold2),var(--gold) 45%,#c9784f);-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -55,7 +54,7 @@ header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rg
 
 /* aralik seridi */
 .gezgin{position:sticky;top:var(--ust,70px);z-index:15;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:14px;padding:10px 28px;
-  background:rgba(12,10,15,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  background:rgba(14,11,17,.97);border-bottom:1px solid var(--line)}
 .gezgin:empty{display:none}
 .serit{display:flex;align-items:center;gap:6px;flex-wrap:wrap;flex:0 1 auto}
 .yuzluk{flex:none}
@@ -94,8 +93,8 @@ main{padding:6px 28px 80px}
 .blok h2 b{font:700 18px Cinzel,serif;color:var(--ink);letter-spacing:.06em}
 .blok h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--kart),1fr));gap:14px}
-.kart{position:relative;border-radius:var(--r);overflow:hidden;background:var(--panel);border:1px solid var(--line);cursor:zoom-in;transition:transform .18s, border-color .18s, box-shadow .18s}
-.kart:hover{transform:translateY(-3px);border-color:#5a4b33;box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.kart{position:relative;border-radius:var(--r);overflow:hidden;background:var(--panel);border:1px solid var(--line);cursor:zoom-in;transition:transform .15s, border-color .15s}
+.kart:hover{transform:translateY(-3px);border-color:#7a6440}
 .kart img{display:block;width:100%;aspect-ratio:10/7;object-fit:cover;background:#1a1620}
 .kart .alt{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;padding:22px 10px 7px;background:linear-gradient(transparent,rgba(8,6,10,.82));pointer-events:none}
 .no{font:700 16px Cinzel,serif;color:var(--gold2);letter-spacing:.03em;text-shadow:0 1px 3px rgba(0,0,0,.7)}
@@ -105,6 +104,11 @@ main{padding:6px 28px 80px}
 .bos{color:var(--dim);text-align:center;padding:80px 0}
 .yukari{position:fixed;right:24px;bottom:24px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--panel);font-size:18px;opacity:0;pointer-events:none;transition:opacity .2s}
 .yukari.gor{opacity:1;pointer-events:auto}
+
+.sayfala{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 0}
+.sayfala button{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 18px;font:700 14px Cinzel,serif;color:var(--gold2)}
+.sayfala button:hover{border-color:var(--gold)}
+.sayfala em{font-style:normal;color:var(--dim);font-size:13px}
 
 /* buyuk gorunum */
 .lb{position:fixed;inset:0;z-index:50;background:rgba(6,5,8,.95);display:none;flex-direction:column}
@@ -236,63 +240,54 @@ function odalariCiz() {
   $("#odalar").innerHTML = ODALAR.filter(o => ODA_VERI[o.k].length).map(o =>
     `<button class="oda ${D.oda === o.k ? "secili" : ""}" data-k="${o.k}"><span class="ikon">${o.ikon}</span><span><strong>${o.ad}</strong><small>${ODA_VERI[o.k].length.toLocaleString("tr")} parça</small></span></button>`).join("");
 }
-$("#odalar").onclick = e => { const b = e.target.closest(".oda"); if (!b) return; D.oda = b.dataset.k; D.sekme = null; ciz(); scrollTo({top: 0}); };
+$("#odalar").onclick = e => { const b = e.target.closest(".oda"); if (!b) return; D.oda = b.dataset.k; D.sekme = null; D.sayfa = null; ciz(); scrollTo({top: 0}); };
 
-let gorunen = [], BLOK = new Map();
+let gorunen = [], BLOK = new Map(), SAYFALAR = [];
+const SAYFA = 100;   // bir sayfada en fazla 100 resim
 function ciz() {
   odalariCiz();
   const liste = ODA_VERI[D.oda];
   const sekmeler = [...new Set(liste.map(sekmeOf))];
   if (D.sekme === null || !sekmeler.includes(D.sekme)) D.sekme = sekmeler[0] ?? "";
   const say = sk => liste.filter(v => sekmeOf(v) === sk).length;
-  $("#serit").innerHTML = `<span class="baslik">${odaBilgi(D.oda).ad}</span>` + sekmeler.map(sk =>
+  $("#serit").innerHTML = sekmeler.length < 2 ? "" : sekmeler.map(sk =>
     `<button class="aralik ${sk === D.sekme ? "secili" : ""}" data-s="${sk}"><b>${sekmeAd(sk, D.oda)}</b><i>${say(sk)}</i></button>`).join("");
-  if (sekmeler.length < 2) $("#serit").innerHTML = "";
   gorunen = liste.filter(v => sekmeOf(v) === D.sekme);
-  const [seri] = D.sekme.split("|"), binlik = ADIM[D.oda + "|" + seri] === 1000 && seri !== "diger" && seri !== "tek";
+  const [seri] = D.sekme.split("|"), duz = seri === "diger" || seri === "tek";
+  // sayfalar: numarali seride yuzlukler, duz listede 100'erli parcalar
   BLOK = new Map();
-  gorunen.forEach((v, i) => { const k = (seri === "diger" || seri === "tek") ? 0 : Math.floor(v.n / 100) * 100; if (!BLOK.has(k)) BLOK.set(k, []); BLOK.get(k).push([v, i]); });
-  $("#yuzluk").innerHTML = binlik && BLOK.size > 1 ? [...BLOK.keys()].map(k => `<button data-k="${k}" title="${k || 1} – ${k + 99}">${String(k % 1000).padStart(3, "0")}</button>`).join("") : "";
-  gozcu.disconnect();
-  const baslik = k => seri === "tek" ? `<b>${odaBilgi(D.oda).ad}</b>` : seri === "diger" ? `<b>Numarasız</b>` : `<b>${seri}${k || 1}</b> – ${seri}${k + 99}`;
-  $("#ana").innerHTML = gorunen.length ? [...BLOK].map(([k, l]) =>
-    `<section class="blok" id="b-${k}"><h2>${baslik(k)} <span>${l.length} parça</span></h2><div class="izgara bekliyor" data-k="${k}" style="min-height:${Math.ceil(l.length / 5) * 190}px"></div></section>`).join("")
+  gorunen.forEach((v, i) => { const k = duz ? Math.floor(i / SAYFA) * SAYFA : Math.floor(v.n / 100) * 100; if (!BLOK.has(k)) BLOK.set(k, []); BLOK.get(k).push([v, i]); });
+  SAYFALAR = [...BLOK.keys()];
+  if (D.sayfa === undefined || D.sayfa === null || !BLOK.has(D.sayfa)) D.sayfa = SAYFALAR[0] ?? 0;
+  const sAd = k => duz ? `${k + 1} – ${Math.min(k + SAYFA, gorunen.length)}` : `${seri}${k || 1} – ${seri}${k + 99}`;
+  const kisa = k => duz ? String(k / SAYFA + 1) : String(k % 1000).padStart(3, "0");
+  $("#yuzluk").innerHTML = SAYFALAR.length > 1 ? SAYFALAR.map(k => `<button data-k="${k}" class="${k === D.sayfa ? "burada" : ""}" title="${sAd(k)}">${kisa(k)}</button>`).join("") : "";
+  const l = BLOK.get(D.sayfa) || [], si = SAYFALAR.indexOf(D.sayfa);
+  const onceki = si > 0 ? SAYFALAR[si - 1] : null, sonraki = si < SAYFALAR.length - 1 ? SAYFALAR[si + 1] : null;
+  const baslik = seri === "tek" ? `<b>${odaBilgi(D.oda).ad}</b> ${SAYFALAR.length > 1 ? sAd(D.sayfa) : ""}` : seri === "diger" ? `<b>Numarasız</b> ${SAYFALAR.length > 1 ? sAd(D.sayfa) : ""}` : `<b>${seri}${D.sayfa || 1}</b> – ${seri}${D.sayfa + 99}`;
+  $("#ana").innerHTML = l.length ? `<section class="blok"><h2>${baslik} <span>${l.length} parça</span></h2><div class="izgara">${l.map(([v, i]) => kart(v, i)).join("")}</div></section>
+    <nav class="sayfala">${onceki !== null ? `<button data-k="${onceki}">‹ ${sAd(onceki)}</button>` : `<span></span>`}<em>${si + 1} / ${SAYFALAR.length}</em>${sonraki !== null ? `<button data-k="${sonraki}">${sAd(sonraki)} ›</button>` : `<span></span>`}</nav>`
     : `<div class="bos">Burada henüz bir şey yok.</div>`;
-  document.querySelectorAll(".izgara.bekliyor").forEach(g => gozcu.observe(g));
-  requestAnimationFrame(casusBak);
 }
-// kaydirirken bulunulan yuzluk altinla yanar: ust cizgiyi gecmis son blok
-let casusIstek = 0;
-function casusBak() {
-  casusIstek = 0;
-  const cizgi = document.querySelector("#gezgin").getBoundingClientRect().bottom + 40;
-  let su_ = null;
-  for (const b of document.querySelectorAll(".blok")) { if (b.getBoundingClientRect().top <= cizgi) su_ = b; else break; }
-  su_ = su_ || document.querySelector(".blok");
-  document.querySelectorAll("#yuzluk button").forEach(b => b.classList.toggle("burada", !!su_ && su_.id === "b-" + b.dataset.k));
-}
-addEventListener("scroll", () => { if (!casusIstek) casusIstek = requestAnimationFrame(casusBak); }, {passive: true});
+function sayfaGit(k, yukari = true) { D.sayfa = k; ciz(); if (yukari) scrollTo({top: Math.max(0, $("#gezgin").offsetTop - $("header").offsetHeight)}); }
 const ustAyarla = () => document.documentElement.style.setProperty("--ust", document.querySelector("header").offsetHeight + "px");
 addEventListener("resize", ustAyarla); ustAyarla();
-$("#serit").onclick = e => { const b = e.target.closest(".aralik"); if (!b) return; D.sekme = b.dataset.s; ciz(); scrollTo({top: 0}); };
+$("#serit").onclick = e => { const b = e.target.closest(".aralik"); if (!b) return; D.sekme = b.dataset.s; D.sayfa = null; ciz(); };
 
 function kart(v, i) {
   return `<div class="kart" data-i="${i}"><img loading="lazy" decoding="async" src="t/${encodeURIComponent(v.id)}.webp" alt="">
     <div class="alt"><span class="no">${v.etiket.replace(/</g, "&lt;")}</span></div></div>`;
 }
-// bloklar ekrana yaklasinca doldurulur (binlerce karti bir anda cizmemek icin)
-function doldur(g) {
-  if (!g || !g.classList.contains("bekliyor")) return;
-  g.innerHTML = BLOK.get(+g.dataset.k).map(([v, i]) => kart(v, i)).join(""); g.classList.remove("bekliyor"); g.style.minHeight = ""; gozcu.unobserve(g);
-}
-const gozcu = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && doldur(e.target)), {rootMargin: "1500px 0px"});
-$("#yuzluk").onclick = e => { const b = e.target.closest("button"); if (!b) return; const sec = document.getElementById("b-" + b.dataset.k); if (sec) { doldur(sec.querySelector(".izgara")); sec.scrollIntoView({behavior: "smooth"}); } };
+$("#yuzluk").onclick = e => { const b = e.target.closest("button"); if (b) sayfaGit(+b.dataset.k); };
+$("#ana").addEventListener("click", e => { const b = e.target.closest(".sayfala button"); if (b) sayfaGit(+b.dataset.k); });
 
 // arama: tam numara -> o resmi ac
 function git(id, acilsin) {
   const v = ID[id.toLowerCase()]; if (!v) return false;
-  D.oda = v.k; D.sekme = sekmeOf(v); ciz();
-  if (acilsin) ac(gorunen.indexOf(v), gorunen);
+  D.oda = v.k; D.sekme = sekmeOf(v); D.sayfa = null; ciz();
+  const i = gorunen.indexOf(v), [seri] = D.sekme.split("|");
+  D.sayfa = (seri === "diger" || seri === "tek") ? Math.floor(i / SAYFA) * SAYFA : Math.floor(v.n / 100) * 100; ciz();
+  if (acilsin) ac(i, gorunen);
   return true;
 }
 const normal = q => q.trim().toLowerCase().replace(/^#/, "").replace(/\s+/g, "").replace(/\.png$/, "")
@@ -306,7 +301,7 @@ $("#ara").addEventListener("input", e => { const q = normal(e.target.value); $("
 $("#boyut").oninput = e => document.documentElement.style.setProperty("--kart", e.target.value + "px");
 addEventListener("scroll", () => $("#yukari").classList.toggle("gor", scrollY > 800));
 $("#yukari").onclick = () => scrollTo({top: 0, behavior: "smooth"});
-$("#anaSayfa").onclick = e => { e.preventDefault(); D.oda = "kiyafet"; D.sekme = null; ciz(); scrollTo({top: 0}); };
+$("#anaSayfa").onclick = e => { e.preventDefault(); D.oda = "kiyafet"; D.sekme = null; D.sayfa = null; ciz(); scrollTo({top: 0}); };
 
 // buyuk gorunum (+ paylasilabilir link: sayfa#7569)
 let su = -1, LB = [];
@@ -327,15 +322,12 @@ $("#lb").onclick = e => { if (e.target.id === "lb" || e.target.classList.contain
 function kopyala(metin) { navigator.clipboard?.writeText(metin); $("#lbOk").style.opacity = 1; setTimeout(() => $("#lbOk").style.opacity = 0, 1200); }
 $("#lbKopya").onclick = () => kopyala(LB[su].id);
 $("#lbLink").onclick = () => kopyala(location.href.split("#")[0] + "#" + LB[su].id);
-// PageDown/PageUp: sonraki/onceki yuzluk (sonuna gelince sonraki/onceki aralik)
+// PageDown/PageUp: sonraki/onceki sayfa (sonuna gelince sonraki/onceki aralik)
 function yuzlukAtla(yon) {
-  const bloklar = [...document.querySelectorAll(".blok")]; if (!bloklar.length) return;
-  const cizgi = $("#gezgin").getBoundingClientRect().bottom + 41;
-  let i = -1; bloklar.forEach((b, j) => { if (b.getBoundingClientRect().top <= cizgi) i = j; });
-  const h = i + yon;
-  if (h >= 0 && h < bloklar.length) { doldur(bloklar[h].querySelector(".izgara")); bloklar[h].scrollIntoView({behavior: "smooth"}); return; }
+  const si = SAYFALAR.indexOf(D.sayfa) + yon;
+  if (si >= 0 && si < SAYFALAR.length) return sayfaGit(SAYFALAR[si]);
   const sekmeler = [...document.querySelectorAll(".aralik")].map(b => b.dataset.s), k = sekmeler.indexOf(D.sekme) + yon;
-  if (k >= 0 && k < sekmeler.length) { D.sekme = sekmeler[k]; ciz(); if (yon < 0) { const son = [...document.querySelectorAll(".blok")].pop(); doldur(son?.querySelector(".izgara")); son?.scrollIntoView(); } else scrollTo({top: 0}); }
+  if (k >= 0 && k < sekmeler.length) { D.sekme = sekmeler[k]; D.sayfa = null; ciz(); if (yon < 0) sayfaGit(SAYFALAR[SAYFALAR.length - 1]); else sayfaGit(SAYFALAR[0]); }
 }
 addEventListener("keydown", e => {
   if (!$("#lb").classList.contains("ac")) {
