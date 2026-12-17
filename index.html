@@ -41,10 +41,12 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,11,17,.97);border-bot
 .logo b{font:700 26px Cinzel,serif;letter-spacing:.14em;background:linear-gradient(90deg,var(--gold2),var(--gold) 45%,#c9784f);-webkit-background-clip:text;background-clip:text;color:transparent}
 .logo span{color:var(--dim);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
 .ara{margin-left:auto;position:relative}
-.ara input{width:340px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:11px 110px 11px 40px;color:var(--ink);font:inherit;outline:none;transition:border .2s}
+.ara input{width:320px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:11px 16px 11px 40px;color:var(--ink);font:inherit;outline:none;transition:border .2s}
 .ara input:focus{border-color:var(--gold)}
+.ara input::-webkit-search-cancel-button{display:none}
 .ara svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.6}
-.ara .ipucu{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--dim);pointer-events:none}
+.ara .ipucu{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:11px;color:var(--gold2);background:var(--panel2);border-radius:6px;padding:3px 7px;pointer-events:none;display:none}
+.ara.dolu .ipucu{display:block}.ara.dolu input{padding-right:120px}
 .discord{display:flex;align-items:center;gap:9px;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;
   background:linear-gradient(135deg,#5865f2,#7a4bd8);box-shadow:0 6px 22px rgba(88,101,242,.35);white-space:nowrap;transition:transform .15s}
 .discord:hover{transform:translateY(-1px)}
@@ -74,12 +76,12 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,11,17,.97);border-bot
 .serit:empty,.yuzluk:empty{display:none}
 .serit .baslik{display:none}
 .aralik{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:6px 13px;font-size:13px;transition:all .15s}
-.aralik b{font:700 14px Cinzel,serif}
+.aralik b{font:700 14px Manrope,sans-serif;font-variant-numeric:tabular-nums}
 .aralik i{font-style:normal;color:var(--dim);font-size:11px;margin-left:6px}
 .aralik:hover{border-color:#4a3f57}
 .aralik.secili{border-color:var(--gold);color:var(--gold2)}
 .yuzluk{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
-.yuzluk button{border:0;border-right:1px solid var(--line);background:none;padding:6px 9px;font:700 12px Cinzel,serif;color:var(--dim);position:relative;transition:color .15s,background .15s}
+.yuzluk button{border:0;border-right:1px solid var(--line);background:none;padding:6px 9px;font:700 12px Manrope,sans-serif;font-variant-numeric:tabular-nums;color:var(--dim);position:relative;transition:color .15s,background .15s}
 .yuzluk button:last-child{border-right:0}
 .yuzluk button.burada{color:#1a1206;background:linear-gradient(135deg,var(--gold2),var(--gold))}
 .yuzluk button:not(.burada):hover{color:var(--gold2);background:var(--panel2)}
@@ -89,7 +91,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,11,17,.97);border-bot
 /* son eklenenler */
 .yeni{padding:18px 28px 0}
 .yeni-bas{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-.yeni-bas b{font:700 15px Cinzel,serif;letter-spacing:.08em;color:var(--gold2)}
+.yeni-bas b{font:700 16px Manrope,sans-serif;color:var(--ink)}
 .yeni-bas span{color:var(--dim);font-size:12px}
 .yeni-bas button{margin-left:auto;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:4px 10px;font-size:12px;color:var(--dim)}
 .yeni-serit{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
@@ -102,15 +104,15 @@ header{position:sticky;top:0;z-index:20;background:rgba(14,11,17,.97);border-bot
 /* izgara */
 main{padding:6px 28px 80px}
 .blok{scroll-margin-top:calc(var(--ust,70px) + 70px)}
-.blok h2{display:flex;align-items:center;gap:12px;margin:26px 0 12px;font:600 13px Manrope;color:var(--dim);letter-spacing:.06em}
-.blok h2 b{font:700 18px Cinzel,serif;color:var(--ink);letter-spacing:.06em}
+.blok h2{display:flex;align-items:center;gap:10px;margin:26px 0 12px;font:500 13px Manrope,sans-serif;color:var(--dim)}
+.blok h2 b{font:700 16px Manrope,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
 .blok h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
 .izgara{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--kart),1fr));gap:14px}
 .kart{position:relative;border-radius:var(--r);overflow:hidden;background:var(--panel);border:1px solid var(--line);cursor:zoom-in;transition:transform .15s, border-color .15s}
 .kart:hover{transform:translateY(-3px);border-color:#7a6440}
 .kart img{display:block;width:100%;aspect-ratio:10/7;object-fit:cover;background:#1a1620}
 .kart .alt{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;padding:22px 10px 7px;background:linear-gradient(transparent,rgba(8,6,10,.82));pointer-events:none}
-.no{font:700 16px Cinzel,serif;color:var(--gold2);letter-spacing:.03em;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.no{font:700 15px Manrope,sans-serif;font-variant-numeric:tabular-nums;color:var(--gold2);text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .lb .no{text-shadow:none}
 .etiket{font-size:11px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rozet{margin-left:auto;font-size:10px;text-transform:uppercase;letter-spacing:.1em;padding:2px 7px;border-radius:6px;background:var(--panel2);color:#e79bb0}
@@ -119,14 +121,14 @@ main{padding:6px 28px 80px}
 .yukari.gor{opacity:1;pointer-events:auto}
 
 .sayfala{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 0}
-.sayfala button{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 18px;font:700 14px Cinzel,serif;color:var(--gold2)}
+.sayfala button{border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 18px;font:700 14px Manrope,sans-serif;color:var(--gold2)}
 .sayfala button:hover{border-color:var(--gold)}
 .sayfala em{font-style:normal;color:var(--dim);font-size:13px}
 
 /* buyuk gorunum */
 .lb{position:fixed;inset:0;z-index:50;background:rgba(6,5,8,.95);display:none;flex-direction:column}
 .lb.ac{display:flex}
-.lb-ust{display:flex;align-items:center;gap:14px;padding:14px 22px;flex-wrap:wrap}
+.lb-ust{display:flex;align-items:center;gap:14px;padding:12px 22px;flex-wrap:wrap;background:var(--panel);border-bottom:1px solid var(--line);margin-bottom:14px}
 .lb-ust .no{font-size:26px}
 .lb-ust .etiket{font-size:13px}
 .lb-ust button,.lb-ok{border:1px solid var(--line);background:var(--panel);border-radius:10px;padding:8px 14px}
@@ -138,6 +140,7 @@ main{padding:6px 28px 80px}
 .lb-alt{text-align:center;color:var(--dim);font-size:12px;padding:0 0 14px}
 .lb-alt .tel{display:none}
 .bildirim{color:var(--gold2);font-size:12px;opacity:0;transition:opacity .2s}
+@media (max-width:1250px){ .oda{gap:10px;padding:12px}.oda .ikon{width:40px;height:40px}.oda .ikon svg{width:22px;height:22px}.oda strong{font-size:15px;letter-spacing:.02em} }
 @media (max-width:900px){ .odalar{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:760px){
   :root{--kart:150px}
@@ -166,7 +169,7 @@ main{padding:6px 28px 80px}
     <a class="logo" href="#" id="anaSayfa"><b>PERCIVAL</b><span>Gardırop</span></a>
     <label class="ara">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <input id="ara" type="search" placeholder="Numara yaz: 7569, sac12, aks29…" autocomplete="off">
+      <input id="ara" type="search" placeholder="Numara ara · 7569, sac12…" autocomplete="off">
       <span class="ipucu" id="ipucu">Enter = aç</span>
     </label>
     <button class="zar" id="zar" title="Rastgele bir parça aç"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor"/></svg></button>
@@ -277,8 +280,8 @@ function ciz() {
   $("#yuzluk").innerHTML = SAYFALAR.length > 1 ? SAYFALAR.map(k => `<button data-k="${k}" class="${k === D.sayfa ? "burada" : ""}" title="${sAd(k)}">${kisa(k)}</button>`).join("") : "";
   const l = BLOK.get(D.sayfa) || [], si = SAYFALAR.indexOf(D.sayfa);
   const onceki = si > 0 ? SAYFALAR[si - 1] : null, sonraki = si < SAYFALAR.length - 1 ? SAYFALAR[si + 1] : null;
-  const baslik = seri === "tek" ? `<b>${odaBilgi(D.oda).ad}</b> ${SAYFALAR.length > 1 ? sAd(D.sayfa) : ""}` : seri === "diger" ? `<b>Numarasız</b> ${SAYFALAR.length > 1 ? sAd(D.sayfa) : ""}` : `<b>${seri}${D.sayfa || 1}</b> – ${seri}${D.sayfa + 99}`;
-  $("#ana").innerHTML = l.length ? `<section class="blok"><h2>${baslik} <span>${l.length} parça</span></h2><div class="izgara">${l.map(([v, i]) => kart(v, i)).join("")}</div></section>
+  const baslik = seri === "tek" ? `<b>${odaBilgi(D.oda).ad}${SAYFALAR.length > 1 ? " · " + sAd(D.sayfa) : ""}</b>` : seri === "diger" ? `<b>Numarasız${SAYFALAR.length > 1 ? " · " + sAd(D.sayfa) : ""}</b>` : `<b>${sAd(D.sayfa)}</b>`;
+  $("#ana").innerHTML = l.length ? `<section class="blok"><h2>${baslik}<span>· ${l.length} parça</span></h2><div class="izgara">${l.map(([v, i]) => kart(v, i)).join("")}</div></section>
     <nav class="sayfala">${onceki !== null ? `<button data-k="${onceki}">‹ ${sAd(onceki)}</button>` : `<span></span>`}<em>${si + 1} / ${SAYFALAR.length}</em>${sonraki !== null ? `<button data-k="${sonraki}">${sAd(sonraki)} ›</button>` : `<span></span>`}</nav>`
     : `<div class="bos">Burada henüz bir şey yok.</div>`;
 }
@@ -308,9 +311,9 @@ const normal = q => q.trim().toLowerCase().replace(/^#/, "").replace(/\s+/g, "")
 $("#ara").addEventListener("keydown", e => {
   if (e.key !== "Enter") return;
   const q = normal(e.target.value); if (!q) return;
-  if (!git(q, true)) { $("#ipucu").textContent = "bulunamadı"; setTimeout(() => $("#ipucu").textContent = "Enter = aç", 1500); }
+  if (!git(q, true)) { $(".ara").classList.add("dolu"); $("#ipucu").textContent = "bulunamadı"; } else { e.target.value = ""; $(".ara").classList.remove("dolu"); }
 });
-$("#ara").addEventListener("input", e => { const q = normal(e.target.value); $("#ipucu").textContent = q && ID[q] ? "Enter = " + ID[q].id + " aç" : "Enter = aç"; });
+$("#ara").addEventListener("input", e => { const q = normal(e.target.value); $(".ara").classList.toggle("dolu", !!q); $("#ipucu").textContent = q && ID[q] ? "Enter → " + ID[q].id : "bulunamadı"; });
 $("#boyut").oninput = e => document.documentElement.style.setProperty("--kart", e.target.value + "px");
 addEventListener("scroll", () => $("#yukari").classList.toggle("gor", scrollY > 800));
 $("#yukari").onclick = () => scrollTo({top: 0, behavior: "smooth"});
